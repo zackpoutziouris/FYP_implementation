@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "Authenticator",
+  "version": "1.0",
+  "description": "Authenticates items on the fixed web page of items.",
+  "icons": {
+    "16": "images/icon-16.png",
+    "32": "images/icon-32.png",
+    "48": "images/icon-48.png",
+    "128": "images/icon-128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "service_worker": "scripts/background.js"
+  },
+  "action": {
+    "default_icon": {
+      "16": "images/icon-16.png",
+      "32": "images/icon-32.png",
+      "48": "images/icon-48.png",
+      "128": "images/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "js": ["scripts/content.js"],
+      "matches": [
+        "file:///C:/%25Zack%25/Year3/final_year_project/implementation/fyp/sample-items-webpage/sample-rolex-page.html"
+      ]
+    }
+  ]
+}
