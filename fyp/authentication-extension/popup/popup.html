@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extension Settings</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            width: 200px;
+            padding: 10px;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        #statusText {
+            padding: 10px;
+            font-size: 16px;
+            text-align: center;
+            transition: background-color 0.3s, color 0.3s;
+            border-radius: 5px;
+        }
+        .checkbox-container {
+            margin-top: 20px;
+        }
+        input[type="checkbox"] {
+            margin-right: 10px;
+        }
+        /* Add margin-bottom to the last checkbox container */
+        .checkbox-container:last-of-type {
+            margin-bottom: 20px; /* You can adjust this value to increase/decrease space */
+        }
+        /* Dark Mode Styles */
+        body.dark-mode {
+            background-color: #333;
+            color: white;
+        }
+        body.dark-mode #statusText {
+            background-color: #333;
+            color: white;
+        }
+        body.light-mode #statusText {
+            background-color: white;
+            color: black;
+        }
+        body.dark-mode .checkbox-container {
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <h3>Extension Control</h3>
+    <div id="statusText">Currently Disabled</div>
+
+    <div class="checkbox-container">
+        <label>
+            <input type="checkbox" id="enableCheckbox"> Enable/Disable Extension
+        </label>
+    </div>
+
+    <h4>Authentication Link Color</h4>
+    <div class="checkbox-container">
+        <label>
+            <input type="checkbox" id="greenLinkCheckbox"> Green Authentication Link
+        </label>
+    </div>
+    <div class="checkbox-container">
+        <label>
+            <input type="checkbox" id="blackLinkCheckbox"> Black Authentication Link
+        </label>
+    </div>
+    <div class="checkbox-container">
+        <label>
+            <input type="checkbox" id="whiteLinkCheckbox"> White Authentication Link
+        </label>
+    </div>
+
+    <h4>Notifications</h4>
+    <div class="checkbox-container">
+        <label>
+            <input type="checkbox" id="displayNotificationsCheckbox" checked> Display Notifications
+        </label>
+    </div>
+    
+    <button id="toggleDarkModeBtn">Toggle Dark Mode</button>
+
+    <script src="../scripts/popup.js"></script>
+</body>
+</html>

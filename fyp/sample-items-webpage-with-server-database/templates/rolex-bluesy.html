@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rolex Submariner 'Bluesy' Watch</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles-authentication.css') }}">
+</head>
+<body>
+    <h1>Rolex Submariner 'Bluesy' Watch</h1>
+
+    <!-- Accessibility Buttons -->
+    <div>
+        <button onclick="changeFontSize('increase')">Increase Text Size</button>
+        <button onclick="changeFontSize('decrease')">Decrease Text Size</button>
+        <button onclick="toggleDarkMode()">Toggle Dark Mode</button>
+    </div>
+
+    {% if watch %}
+        <div class="watch-details">
+            <img src="{{ url_for('static', filename='images/fake-rolex1.png') }}" alt="Rolex Submariner 'Bluesy'">
+            <p><strong>Colour:</strong> {{ watch.colour }}</p>
+            <p><strong>Year Manufactured:</strong> {{ watch.yearManufactured }}</p>
+            <p><strong>Material:</strong> {{ watch.material }}</p>
+            <p><strong>Serial Number:</strong> {{ watch.serialNumber }}</p>
+        </div>
+		
+		<!-- Authenticity Report Section -->
+        <div class="authenticity-report">
+            <h2>Authenticity Report:</h2>
+            <p>Sample Authenticity Report Would Go Here</p>
+        </div>
+
+        <!-- Certificate of Authenticity Section -->
+        <div class="certificate">
+            <h2>Certificate of Authenticity</h2>
+            <p>This item has been professionally authenticated by experts at Entrupy.</p>
+            <p>Here is your authenticity certificate:</p>
+            <img src="{{ url_for('static', filename='images/certificate2.png') }}" alt="Authenticity Certificate">
+        </div>
+
+        <!-- QR Code Section (Now Below Certificate) -->
+        <div class="qr-section">
+            <h2>Share this page with the QR code below:</h2>
+            <div id="qr-code-container"></div>
+        </div>
+    {% else %}
+        <p>Watch details not found.</p>
+    {% endif %}
+
+    <!-- Include QRCode.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script>
+        function updateQrCode() {
+            const qrCodeContainer = document.getElementById("qr-code-container");
+            qrCodeContainer.innerHTML = "";  // Clear previous QR code
+
+            const timestamp = Date.now();  // Add a timestamp to prevent caching
+            const url = window.location.href + "?t=" + timestamp;  
+
+            new QRCode(qrCodeContainer, {
+                text: url,
+                width: 128,
+                height: 128
+            });
+        }
+
+        // Generate QR code on page load
+        updateQrCode();
+
+        // Update QR code every 5 seconds
+        setInterval(updateQrCode, 5000);
+
+        // Function to change the font size of the text
+        function changeFontSize(action) {
+            const body = document.body;
+
+            if (action === 'increase') {
+                body.classList.add('large-text');
+                body.classList.remove('medium-text', 'small-text');
+            } else if (action === 'decrease') {
+                body.classList.add('small-text');
+                body.classList.remove('medium-text', 'large-text');
+            }
+        }
+
+        // Function to toggle dark mode
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+        }
+    </script>
+</body>
+</html>

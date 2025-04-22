@@ -1,0 +1,114 @@
+.watch-details, .certificate, .qr-section {
+    font-family: Arial, sans-serif;
+    max-width: 500px;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+img {
+    width: 200px;
+    height: auto;
+}
+
+h1 {
+    text-align: center;
+}
+
+#qr-code-container {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center; /* Centers the QR code */
+}
+
+.certificate img {
+    width: 100%; /* Makes the certificate image responsive */
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+body {
+    font-size: 16px;
+    transition: font-size 0.3s, background-color 0.3s, color 0.3s;
+}
+
+/* Watch details, certificate, and QR code section */
+.watch-details, .certificate, .qr-section, .authenticity-report {
+    font-family: Arial, sans-serif;
+    max-width: 500px;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+img {
+    width: 200px;
+    height: auto;
+}
+
+h1 {
+    text-align: center;
+}
+
+#qr-code-container {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center; /* Centers the QR code */
+}
+
+.certificate img {
+    width: 100%;
+    border-radius: 5px;
+    margin-top: 10px;
+}
+
+/* Dark mode styles */
+.dark-mode {
+    background-color: #121212;
+    color: white;
+}
+
+.dark-mode .watch-details,
+.dark-mode .certificate,
+.dark-mode .qr-section, 
+.dark-mode .authenticity-report {
+    background-color: #333;
+    color: white;
+}
+
+.dark-mode h1 {
+    color: white;
+}
+
+/* Text size changes */
+.small-text {
+    font-size: 14px !important;
+}
+
+.medium-text {
+    font-size: 16px !important;
+}
+
+.large-text {
+    font-size: 18px !important;
+}
+
+/* Style for centering the buttons */
+button {
+    margin: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+}
+
+div {
+    text-align: center; /* Center the buttons */
+    margin-bottom: 20px; /* Add some space under the buttons */
+}
